@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Jahanzaib Ali — Senior Software Engineer in Bahawalpur, Pakistan. Explore my work and connect.">
+  <title>Jahanzaib Ali — Senior Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #090b10;
+      --surface: #11141c;
+      --surface-raised: #191d27;
+      --text: #f5f6fa;
+      --muted: #b4bac8;
+      --subtle: #8e96a8;
+      --border: rgba(255,255,255,.1);
+      --accent: #b8a2ff;
+      --accent-2: #7ce8d2;
+      --glow: rgba(135, 105, 255, .13);
+      --shadow: 0 28px 90px rgba(0,0,0,.38);
+      --focus: #c4b5fd;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #f4f5f8;
+      --surface: #fff;
+      --surface-raised: #f7f7fb;
+      --text: #171923;
+      --muted: #4b5362;
+      --subtle: #5f6878;
+      --border: rgba(24,28,43,.11);
+      --accent: #6941c6;
+      --accent-2: #087f72;
+      --glow: rgba(121, 88, 220, .12);
+      --shadow: 0 24px 72px rgba(29,34,54,.12);
+      --focus: #6941c6;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: clip; color: var(--text);
+      background: radial-gradient(ellipse at 50% 18%, var(--glow), transparent 42%), var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased; transition: color .25s ease;
+    }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .page-shell { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: clamp(28px, 6vh, 64px) 22px; }
+    .profile { width: min(100%, 800px); }
+    .topline { display: flex; align-items: center; justify-content: space-between; margin: 0 3px 15px; }
+    .eyebrow { margin: 0; color: var(--subtle); font-size: .72rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--border); border-radius: 999px;
+      min-height: 42px; padding: 9px 14px; color: var(--text); background: var(--surface); cursor: pointer;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .card {
+      position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 26px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 97%, var(--accent)), var(--surface) 62%);
+      box-shadow: var(--shadow);
+    }
+    .card::before { content: ""; position: absolute; width: 380px; height: 380px; top: -270px; right: -120px; border-radius: 50%; background: var(--glow); filter: blur(10px); pointer-events: none; }
+    .card-content { position: relative; padding: clamp(28px, 6vw, 58px); }
+    .identity { display: flex; align-items: center; gap: 24px; }
+    .avatar {
+      flex: 0 0 88px; width: 88px; height: 88px; display: grid; place-items: center; border-radius: 26px;
+      color: #171322; font-size: 1.65rem; font-weight: 800; letter-spacing: -.08em;
+      background: linear-gradient(135deg, #c4b5fd, #8be8d7); box-shadow: 0 12px 32px rgba(137,117,230,.2);
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -.06em; line-height: 1.04; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: 1.05rem; letter-spacing: -.015em; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 11px;
+      border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent); border-radius: 999px;
+      color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 8%, transparent);
+      font-size: .8rem; font-weight: 700; letter-spacing: .01em;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 15%, transparent); }
+    .divider { height: 1px; margin: clamp(26px, 4vw, 36px) 0; background: var(--border); }
+    .section-label { margin: 0 0 14px; color: var(--subtle); font-size: .7rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .about { max-width: 620px; margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.78; }
+    .facts { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 22px; }
+    .fact { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: .9rem; font-weight: 550; }
+    .fact svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { padding: 10px 15px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface-raised); font-size: .9rem; font-weight: 650; letter-spacing: -.01em; transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+    .skill:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 32px; }
+    .action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 17px;
+      border: 1px solid var(--border); border-radius: 13px; color: var(--text); text-decoration: none; background: var(--surface-raised);
+      font-size: .88rem; font-weight: 680; cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .action:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 52%, var(--border)); }
+    .action.primary { color: #171323; border-color: transparent; background: linear-gradient(110deg, #c4b5fd, #91e8d6); box-shadow: 0 7px 22px rgba(167,139,250,.14); }
+    .action.primary:hover { background: linear-gradient(110deg, #d0c4ff, #a7f2e2); box-shadow: 0 10px 26px rgba(167,139,250,.2); }
+    .action svg { width: 17px; height: 17px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 31px; color: var(--subtle); font-size: .78rem; }
+    .footer-mark { display: flex; align-items: center; gap: 8px; }
+    .footer-mark .footer-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--accent); }
+    .toast {
+      position: fixed; z-index: 5; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      padding: 12px 17px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface-raised);
+      box-shadow: var(--shadow); font-size: .9rem; transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 520px) {
+      .page-shell { min-height: 100vh; min-height: 100svh; padding: 22px 14px; align-items: start; }
+      .topline { margin-bottom: 13px; }
+      .card { border-radius: 22px; }
+      .card-content { padding: 25px 21px 22px; }
+      .identity { align-items: flex-start; gap: 15px; }
+      .avatar { flex-basis: 62px; width: 62px; height: 62px; border-radius: 19px; font-size: 1.25rem; }
+      h1 { font-size: clamp(1.72rem, 8vw, 2.2rem); }
+      .role { margin-top: 7px; font-size: .92rem; }
+      .availability { margin-top: 11px; padding: 6px 10px; font-size: .75rem; }
+      .divider { margin: 24px 0; }
+      .about { font-size: .96rem; line-height: 1.72; }
+      .facts { gap: 14px 20px; margin-top: 18px; }
+      .fact { font-size: .84rem; }
+      .skills { gap: 8px; }
+      .skill { padding: 9px 12px; font-size: .84rem; }
+      .actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; margin-top: 26px; }
+      .action { min-height: 46px; gap: 7px; padding-inline: 8px; font-size: .78rem; }
+      .action svg { width: 15px; height: 15px; }
+      .card-footer { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 25px; }
+    }
+    @media (max-width: 360px) {
+      .page-shell { padding-inline: 10px; }
+      .card-content { padding-inline: 17px; }
+      .identity { gap: 12px; }
+      .avatar { flex-basis: 54px; width: 54px; height: 54px; }
+      h1 { font-size: 1.65rem; }
+      .actions { grid-template-columns: 1fr; }
+      .action { justify-content: space-between; padding-inline: 14px; font-size: .84rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <article class="profile" aria-labelledby="profile-name">
+      <div class="topline">
+        <p class="eyebrow">Developer profile</p>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span id="theme-label">Light mode</span>
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <header class="identity">
+            <div class="avatar" aria-hidden="true">JA</div>
+            <div>
+              <h1 id="profile-name">Jahanzaib Ali</h1>
+              <p class="role">Senior Software Engineer</p>
+              <div class="availability"><span class="dot" aria-hidden="true"></span>Open to Work</div>
+            </div>
+          </header>
+          <div class="divider"></div>
+          <section aria-labelledby="about-heading">
+            <h2 class="section-label" id="about-heading">About me</h2>
+            <p class="about">I’m a software engineer with 6+ years of experience building thoughtful, reliable digital products. I enjoy turning complex problems into clean, intuitive experiences and collaborating with teams to ship work that matters. I built a responsive personal profile card webpage using HTML, CSS and JavaScript in a single index.html file. It includes my professional details, three technical skills, and a working light/dark mode toggle. I tested the webpage in my browser on desktop and mobile.</p>
+            <div class="facts">
+              <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Bahawalpur, Pakistan</div>
+              <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6+ years experience</div>
+            </div>
+          </section>
+          <div class="divider"></div>
+          <section aria-labelledby="skills-heading">
+            <h2 class="section-label" id="skills-heading">Core technologies</h2>
+            <div class="skills" aria-label="Technical skills">
+              <span class="skill">React.js</span><span class="skill">Next.js</span><span class="skill">Node.js</span>
+            </div>
+          </section>
+          <nav class="actions" aria-label="Profile links">
+            <a class="action primary" href="https://jazzy-portfolio-profile.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span>View Portfolio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6L10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+            <a class="action" href="https://www.linkedin.com/in/jahanzaib-ali-dev/" target="_blank" rel="noopener noreferrer">
+              <span>Connect on LinkedIn</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.42h2.67ZM7 8.25a1.55 1.55 0 1 1 .02-3.1A1.55 1.55 0 0 1 7 8.25ZM18.34 18h-2.67v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21V18h-2.67V9.42h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.21 1.78 3.21 4.1Z"/></svg>
+            </a>
+            <button class="action" id="share-button" type="button">
+              <span>Share Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-3.4m-6.6 6 6.6 3.4"/></svg>
+            </button>
+          </nav>
+          <footer class="card-footer">
+            <span class="footer-mark"><span class="footer-dot" aria-hidden="true"></span>Thoughtful engineering, built with care.</span>
+            <span>© <span id="year"></span> Jahanzaib Ali</span>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">Profile link copied to clipboard</div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const shareButton = document.getElementById('share-button');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) {}
+      const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        themeColor.setAttribute('content', isDark ? '#090b10' : '#f4f5f8');
+        themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        themeToggle.setAttribute('aria-pressed', String(!isDark));
+        themeIcon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+          : '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/>';
+        try { localStorage.setItem('profile-theme', theme); } catch (_) {}
+      }
+      setTheme(initialTheme);
+      themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+      async function copyProfileLink() {
+        const url = window.location.href;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const input = document.createElement('textarea');
+            input.value = url;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed'; input.style.insetInlineStart = '-9999px'; input.style.top = '0';
+            input.style.width = '1px'; input.style.height = '1px'; input.style.opacity = '0';
+            const previousFocus = document.activeElement;
+            document.body.appendChild(input);
+            input.focus(); input.select();
+            let copied = false;
+            try { copied = document.execCommand('copy'); }
+            finally {
+              input.remove();
+              if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+            }
+            if (!copied) throw new Error('Clipboard copy failed');
+          }
+          showToast('Profile link copied to clipboard');
+        } catch (_) {
+          showToast('Unable to copy link. Please copy it from your browser.');
+        }
+      }
+      shareButton.addEventListener('click', async () => {
+        const shareData = { title: 'Jahanzaib Ali — Senior Software Engineer', text: 'View Jahanzaib Ali’s developer profile', url: window.location.href };
+        if (navigator.share) {
+          try { await navigator.share(shareData); }
+          catch (error) {
+            // A dismissed share sheet is an expected outcome; only fall back on actual failures.
+            if (!error || error.name !== 'AbortError') await copyProfileLink();
+          }
+        } else {
+          await copyProfileLink();
+        }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
